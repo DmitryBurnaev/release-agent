@@ -30,7 +30,7 @@ WORKDIR /app
 
 COPY --from=requirements-layer /usr/src/requirements.txt .
 
-RUN apk add --no-cache --upgrade 'zlib>=1.4-r0' && \
+RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' 'zlib>=1.4-r0' && \
     pip install --upgrade pip==${PIP_VERSION} && \
     apk add gcc libc-dev --no-cache --virtual .build-dependencies && \
     pip install --timeout "${PIP_DEFAULT_TIMEOUT}" \
