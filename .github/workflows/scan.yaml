@@ -4,9 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches:
-      - "main"
-      - "feature/33-trivy-security-scans" # Temporary: verify Trivy on this branch; remove before merge.
+    branches: [main]
   schedule:
     - cron: "0 0 * * 1" # Every Monday at 00:00
 
@@ -106,7 +104,6 @@ jobs:
 
   trufflehog:
     name: trufflehog
-    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
 
@@ -139,7 +136,6 @@ jobs:
 
   gitleaks:
     name: gitleaks
-    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
 
@@ -175,7 +171,6 @@ jobs:
 
   opengrep:
     name: opengrep
-    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3

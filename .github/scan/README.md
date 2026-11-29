@@ -39,9 +39,6 @@ uses `TypeAlias` declarations so strict scans can check the affected files.
 Re-evaluate this workaround when updating Opengrep; the parser fix is included
 in [version 2.0.0](https://github.com/opengrep/opengrep/releases/tag/v2.0.0).
 
-The push trigger for `feature/33-trivy-security-scans` is temporary for CI
-verification. Remove it before merging; only the Trivy jobs run on that push.
-
 ## Image-only exception: pip's setuptools SBOM
 
 `trivy-image-ignore.rego` suppresses only CVE-2025-47273, CVE-2026-59890 and
