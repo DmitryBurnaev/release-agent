@@ -1,3 +1,5 @@
+ARG PYTHON_IMAGE=python:3.13-alpine3.24
+
 # copy source code
 FROM alpine:3.22 AS code-layer
 WORKDIR /usr/src
@@ -7,7 +9,7 @@ COPY alembic.ini .
 COPY etc/docker-entrypoint .
 
 # copy source code
-FROM python:3.13-alpine AS requirements-layer
+FROM ${PYTHON_IMAGE} AS requirements-layer
 WORKDIR /usr/src
 ARG DEV_DEPS="false"
 ARG UV_VERSION=0.9.13
@@ -23,14 +25,16 @@ RUN pip install uv==${UV_VERSION} && \
     fi
 
 
-FROM python:3.13-alpine AS base
+FROM ${PYTHON_IMAGE} AS base
 ARG PIP_DEFAULT_TIMEOUT=300
 ARG PIP_VERSION=26.3
 WORKDIR /app
 
 COPY --from=requirements-layer /usr/src/requirements.txt .
 
-RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' 'zlib>=1.4-r0' && \
+RUN apk add --no-cache --upgrade \
+      'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+      'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' 'zlib>=1.4-r0' && \
     pip install --upgrade pip==${PIP_VERSION} && \
     apk add gcc libc-dev --no-cache --virtual .build-dependencies && \
     pip install --timeout "${PIP_DEFAULT_TIMEOUT}" \

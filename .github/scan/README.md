@@ -39,6 +39,15 @@ uses `TypeAlias` declarations so strict scans can check the affected files.
 Re-evaluate this workaround when updating Opengrep; the parser fix is included
 in [version 2.0.0](https://github.com/opengrep/opengrep/releases/tag/v2.0.0).
 
+## Service image base
+
+The requirements and runtime stages use `python:3.13-alpine3.24` to stay
+on the Alpine 3.24 release series. The runtime requires BusyBox packages at
+`1.37.0-r32` or later and OpenSSL libraries at `3.5.10-r0` or later. These
+versions contain the fixes listed in the [Alpine 3.24 security database](https://secdb.alpinelinux.org/v3.24/main.json).
+When the tag picks up a new base image, rerun the `linux/amd64` image scan and
+review the package versions and the SBOM layer covered by the exception below.
+
 ## Image-only exception: pip's setuptools SBOM
 
 `trivy-image-ignore.rego` suppresses only CVE-2025-47273, CVE-2026-59890 and
